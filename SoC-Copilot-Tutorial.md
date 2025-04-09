@@ -1,12 +1,10 @@
 
 
-This is an introduction to LiteX written by and for hardware engineers who have experience designing FPGAs using Verilog and Vivado.
-
 > **Note**: Experienced Python engineers can skip this and [read the source code](https://github.com/m-labs/migen) for documentation.
 
 ## Table of Contents
 
-- [LiteX for Hardware Engineers](#litex-for-hardware-engineers)
+- [SoC Copilot Tutorial](#SoC Copilot Tutorial)
   - [Table of Contents](#table-of-contents)
   - [What is LiteX?](#what-is-litex)
   - [Design Flow](#design-flow)
