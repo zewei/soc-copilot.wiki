@@ -1,4 +1,4 @@
-# LiteX for Hardware Engineers
+
 
 This is an introduction to LiteX written by and for hardware engineers who have experience designing FPGAs using Verilog and Vivado.
 
