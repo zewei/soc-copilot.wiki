@@ -40,19 +40,11 @@
       - [FSM Support](#fsm-support)
     - [Netlist](#netlist)
 
-## What is LiteX?
+## What is SoC Copliot?
 
 LiteX is a Python "front-end" that generates Verilog netlists, and drives proprietary build "back-ends", such as Vivado or ISE, to create bitstreams ("gateware") for FPGAs.
 
-LiteX relies on a Python toolbox called [Migen](https://github.com/m-labs/migen). In addition to a build environment, it provides a set of IP blocks. Some of the IP blocks include:
-
-- DDR2/3 MIG equivalent
-- Various softcore CPUs (lm32, openrisc, RISCV)
-- Ethernet controller
-- HDMI input/output
-- Wishbone routing fabrics
-- Streams
-- PCI express
+LiteX relies on a Python toolbox called [Migen](https://github.com/m-labs/migen). In addition to a build environment, it provides a set of IP blocks. 
 
 LiteX natively supports Linux/x86. It requires Python 3.5 or later. You'll need to manually download, install, and provision your back-end tools (e.g., Vivado/ISE), and you'll also need to install a gcc cross-compiler to any softcore CPU you plan to use in your designs.
 
