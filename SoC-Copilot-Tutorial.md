@@ -4,7 +4,7 @@
 
 ## Table of Contents
 
-- [SoC Copilot Tutorial](#SoC Copilot Tutorial)
+- [SoC Copilot Tutorial](#SoC-Copilot-Tutorial)
   - [Table of Contents](#table-of-contents)
   - [What is LiteX?](#what-is-litex)
   - [Design Flow](#design-flow)
