@@ -10,15 +10,34 @@ The SoC Copilot framework provides a convenient and efficient infrastructure to 
 
 **Incomplete,fabricable prototypes over fully featured models**
 
+This principle means iterative, featuredriven development. Each prototype going through full RTL to GDSII toolflow offers accurate feedback on
+power, performance, and area. Thus, one is very near to tapeout readiness, and the number of features is feasible to manage the schedule。
 
+**Collaborative, flexible teams over rigid silos**
+
+Engineers work in collaborative, flexible teams that handle all implementation stages. This is in contrast with the traditional setup with engineers assigned to particular tasks. One key benefit is reduced communication overhead and decreased risks of misunderstandings.
+
+**Improvement of tools and generators over the improvement of the instance**
+
+The human effort is spent on creating a tool that automatically creates the instance. This improves the reusability and reconfigurability of the components and reduces verification costs。
+
+**Response to change over following a plan (Iterative design)**
+
+The human effort is spent on conducting rapid changes instead of solving problems with rigid plans. There is no doubt that requirements would not change. Agile Hardware Development, however, sees changes as a means to enhance competitiveness.
+
+**Predictable schedule and fixed cadence**
+
+Set a clear pace for each tapeout and fit the IP selection, development, and integration to the planned schedule. This means prioritizing schedule over features like agile software methodologies.
+
+## Main Goals of SoC Copilot
 
 The main focus of SoC Copilot is on large and complex SoCs in which integration expertise is essential. The main goals are 
 1) creation of a versatile SoC template
 2) development of agile SoC development design process.
 
-> **Note**: Experienced Python engineers can skip this and [read the migen](https://github.com/m-labs/migen) for documentation.
+## How to make a complex SoC
 
-## Python
+## Python HDL
   - [HWT](https://github.com/Nic30/hwt) Meta HDL, verification env. IP-core generator, analysis tools, HDL glue
   - [garnet](https://github.com/StanfordAHA/garnet) Coarse-Grained Reconfigurable Architecture generator based on magma, 2018+
   - [magma](https://github.com/phanrahan/magma/) - Meta HDL, 2017+
