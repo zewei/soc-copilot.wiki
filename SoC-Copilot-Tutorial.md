@@ -1,6 +1,23 @@
+## What is SoC Copliot?
+
+The SoC Copilot framework provides a convenient and efficient infrastructure to create and maintain SoC Platform.The SoC is generated using a custom generator written in Migen HDL, which pulls together the CPU, peripherals, PAD, clock/reset tree, and creates the address mapping and the platform-support files needed to compile software for the core.
+
+**Build a 100% Python-based SoC Design environment!** SoC-Copilot seeks for new agile SoC design methodologies, collaboration approaches and creation of reusable IPs and subsystems. There has been also an effort to establish principles and practices for agile SoC development by UC Berkeley [1] (2016). Their proposal **Agile Hardware Manifesto** includes the following four principles: 
+(1) incomplete,fabricable prototypes over fully featured models
+(2) collaborative, flexible teams over rigid silos
+(3) improvement of tools and generators over the improvement of the instance
+(4) response to change over following a plan (Iterative design)
+
+**Incomplete,fabricable prototypes over fully featured models**
 
 
-> **Note**: Experienced Python engineers can skip this and [read the source code](https://github.com/m-labs/migen) for documentation.
+
+The main focus of SoC Copilot is on large and complex SoCs in which integration expertise is essential. The main goals are 
+1) creation of a versatile SoC template
+2) development of agile SoC development design process.
+
+> **Note**: Experienced Python engineers can skip this and [read the migen](https://github.com/m-labs/migen) for documentation.
+
 
 ## Table of Contents
 
@@ -40,17 +57,14 @@
       - [FSM Support](#fsm-support)
     - [Netlist](#netlist)
 
-## What is SoC Copliot?
+
+## LiteX Design Flow in a nutshell
 
 LiteX is a Python "front-end" that generates Verilog netlists, and drives proprietary build "back-ends", such as Vivado or ISE, to create bitstreams ("gateware") for FPGAs.
 
 LiteX relies on a Python toolbox called [Migen](https://github.com/m-labs/migen). In addition to a build environment, it provides a set of IP blocks. 
 
 LiteX natively supports Linux/x86. It requires Python 3.5 or later. You'll need to manually download, install, and provision your back-end tools (e.g., Vivado/ISE), and you'll also need to install a gcc cross-compiler to any softcore CPU you plan to use in your designs.
-
-## Design Flow
-
-Here's the design flow in a nutshell:
 
 1. Describe your design in Python using the migen toolbox and LiteX IP by customizing a `Module` object (typically by subclassing `SoCSDRAM`, which is a subclass of `SoCCore` which subclasses the base `Module` class)
 2. Describe your build environment by customizing a `Platform` object (typically by subclassing the `XilinxPlatform` class which itself subclasses the `GenericPlatform` base class)
@@ -965,3 +979,8 @@ In this case, you can refer to the fsm by name because you've given it the name 
 ### Netlist
 
 To be written: looking in `top.v` is often the fastest way to pick out subtle bugs in your Python code
+
+
+## Reference
+
+1. Lee, Yunsup, et al. "An agile approach to building RISC-V microprocessors." IEEE Micro 36.2 (2016): 8-20.
