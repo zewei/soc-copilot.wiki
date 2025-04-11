@@ -1,6 +1,6 @@
 ## What is SoC Copliot?
 
-The SoC Copilot framework provides a convenient and efficient infrastructure to create and maintain SoC Platform.The SoC is generated using a custom generator written in Migen HDL, which pulls together the CPU, peripherals, PAD, clock/reset tree, and creates the address mapping and the platform-support files needed to compile software for the core.
+The SoC Copilot framework provides a convenient and efficient infrastructure to create and maintain SoC Platform.The SoC is generated using a custom generator written in [migen](https://www.controlpaths.com/2022/11/07/writing-verilog-code-using-python-with-migen/), which pulls together the CPU, peripherals, PAD, clock/reset tree, and creates the address mapping and the platform-support files needed to compile software for the core.
 
 **Build a 100% Python-based SoC Design environment!** SoC-Copilot seeks for new agile SoC design methodologies, collaboration approaches and creation of reusable IPs and subsystems. There has been also an effort to establish principles and practices for agile SoC development by UC Berkeley [1] (2016). Their proposal **Agile Hardware Manifesto** includes the following four principles: 
 (1) incomplete,fabricable prototypes over fully featured models
