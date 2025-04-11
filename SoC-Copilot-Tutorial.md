@@ -18,6 +18,23 @@ The main focus of SoC Copilot is on large and complex SoCs in which integration 
 
 > **Note**: Experienced Python engineers can skip this and [read the migen](https://github.com/m-labs/migen) for documentation.
 
+## Python
+  - [HWT](https://github.com/Nic30/hwt) Meta HDL, verification env. IP-core generator, analysis tools, HDL glue
+  - [garnet](https://github.com/StanfordAHA/garnet) Coarse-Grained Reconfigurable Architecture generator based on magma, 2018+
+  - [magma](https://github.com/phanrahan/magma/) - Meta HDL, 2017+
+  - [migen](https://github.com/m-labs/migen) - Meta HDL, 2011+
+  - [Amaranth](https://github.com/amaranth-lang/amaranth) (previously nMigen) - A refreshed Python toolbox for building complex digital hardware, 2018+
+  - [MyHDL](https://github.com/myhdl/myhdl) - Process based HDL, verification framework included, 2004+
+  - [Pyrope](https://masc.soe.ucsc.edu/pyrope.html) - Python-like language supporting "fluid pipelines" and "live flow", 2017+
+  - [PyRTL](https://github.com/UCSBarchlab/PyRTL) - Meta HDL, simulator suitable for research.
+  - [PyMTL](https://github.com/cornell-brg/pymtl) - Process based HDL, verification framework included, 2014+
+  - [veriloggen](https://github.com/PyHDI/veriloggen) - Python, Verilog centric meta HDL with HLS like features, 2015-?
+  - [Hdl21](https://github.com/dan-fritchman/Hdl21) - Analog HDL in Python
+  - [PyHGL](https://github.com/PyHGL/pyhgl) - Meta HDL, three-state event-driven simulation, 2022+
+  - [HDLGen](https://github.com/WilsonChen003/HDLGen) - Tool for processing of embedded Perl or Python scripts in Verilog source code，2021+
+
+
+
 
 ## Table of Contents
 
