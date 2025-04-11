@@ -8,26 +8,21 @@ The SoC Copilot framework provides a convenient and efficient infrastructure to 
 (3) improvement of tools and generators over the improvement of the instance
 (4) response to change over following a plan (Iterative design)
 
-**Incomplete,fabricable prototypes over fully featured models**
+> **Incomplete,fabricable prototypes over fully featured models**
+> This principle means iterative, featuredriven development. Each prototype going through full RTL to GDSII toolflow offers accurate feedback on
+> power, performance, and area. Thus, one is very near to tapeout readiness, and the number of features is feasible to manage the schedule。
 
-This principle means iterative, featuredriven development. Each prototype going through full RTL to GDSII toolflow offers accurate feedback on
-power, performance, and area. Thus, one is very near to tapeout readiness, and the number of features is feasible to manage the schedule。
+> **Collaborative, flexible teams over rigid silos**
+> Engineers work in collaborative, flexible teams that handle all implementation stages. This is in contrast with the traditional setup with engineers assigned to particular tasks. One key benefit is reduced communication overhead and decreased risks of misunderstandings.
 
-**Collaborative, flexible teams over rigid silos**
+> **Improvement of tools and generators over the improvement of the instance**
+> The human effort is spent on creating a tool that automatically creates the instance. This improves the reusability and reconfigurability of the components and reduces verification costs。
 
-Engineers work in collaborative, flexible teams that handle all implementation stages. This is in contrast with the traditional setup with engineers assigned to particular tasks. One key benefit is reduced communication overhead and decreased risks of misunderstandings.
+> **Response to change over following a plan (Iterative design)**
+> The human effort is spent on conducting rapid changes instead of solving problems with rigid plans. There is no doubt that requirements would not change. Agile Hardware Development, however, sees changes as a means to enhance competitiveness.
 
-**Improvement of tools and generators over the improvement of the instance**
-
-The human effort is spent on creating a tool that automatically creates the instance. This improves the reusability and reconfigurability of the components and reduces verification costs。
-
-**Response to change over following a plan (Iterative design)**
-
-The human effort is spent on conducting rapid changes instead of solving problems with rigid plans. There is no doubt that requirements would not change. Agile Hardware Development, however, sees changes as a means to enhance competitiveness.
-
-**Predictable schedule and fixed cadence**
-
-Set a clear pace for each tapeout and fit the IP selection, development, and integration to the planned schedule. This means prioritizing schedule over features like agile software methodologies.
+> **Predictable schedule and fixed cadence**
+> Set a clear pace for each tapeout and fit the IP selection, development, and integration to the planned schedule. This means prioritizing schedule over features like agile software methodologies.
 
 ## Main Goals of SoC Copilot
 
@@ -36,6 +31,30 @@ The main focus of SoC Copilot is on large and complex SoCs in which integration 
 2) development of agile SoC development design process.
 
 ## How to make a complex SoC
+
+Reuse
+• Open-source and third-party IP
+• Extensible and parameterizable designs
+
+Modularize
+• Agile design and development
+> * Hierarchical design to reduce tool time
+> • Optimize designs at the component level
+> • Black-box designs for use across teams
+> • SCRUM-like task management
+> • Sprinting to “tape-ins”
+
+• Establish design interfaces early (RoCC, Basejump)
+• Use latency-insensitive interfaces to remove crossmodule timing dependencies
+• Identify specific deliverables between different teams(esp. analog→digital)
+
+Automate
+• Abstracted implementation and testing flows
+* Develop implementation flow adaptable to arbitrary designs
+• Use validated IP components to focus only on integration testing
+• Use high-level testing abstractions to speed up test development (PyMTL)
+
+• Highly automated design
 
 ## Python HDL
   - [HWT](https://github.com/Nic30/hwt) Meta HDL, verification env. IP-core generator, analysis tools, HDL glue
