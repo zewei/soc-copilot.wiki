@@ -3,25 +3,21 @@
 The SoC Copilot framework provides a convenient and efficient infrastructure to create and maintain SoC Platform.The SoC is generated using a custom generator written in [migen](https://www.controlpaths.com/2022/11/07/writing-verilog-code-using-python-with-migen/), which pulls together the CPU, peripherals, PAD, clock/reset tree, and creates the address mapping and the platform-support files needed to compile software for the core.
 
 **Build a 100% Python-based SoC Design environment!** SoC-Copilot seeks for new agile SoC design methodologies, collaboration approaches and creation of reusable IPs and subsystems. There has been also an effort to establish principles and practices for agile SoC development by UC Berkeley [1] (2016). Their proposal **Agile Hardware Manifesto** includes the following four principles: 
-(1) incomplete,fabricable prototypes over fully featured models
-(2) collaborative, flexible teams over rigid silos
-(3) improvement of tools and generators over the improvement of the instance
-(4) response to change over following a plan (Iterative design)
 
-> **Incomplete,fabricable prototypes over fully featured models**
+> **1. Incomplete,fabricable prototypes over fully featured models**
 > This principle means iterative, featuredriven development. Each prototype going through full RTL to GDSII toolflow offers accurate feedback on
 > power, performance, and area. Thus, one is very near to tapeout readiness, and the number of features is feasible to manage the schedule。
 
-> **Collaborative, flexible teams over rigid silos**
+> **2. Collaborative, flexible teams over rigid silos**
 > Engineers work in collaborative, flexible teams that handle all implementation stages. This is in contrast with the traditional setup with engineers assigned to particular tasks. One key benefit is reduced communication overhead and decreased risks of misunderstandings.
 
-> **Improvement of tools and generators over the improvement of the instance**
+> **3. Improvement of tools and generators over the improvement of the instance**
 > The human effort is spent on creating a tool that automatically creates the instance. This improves the reusability and reconfigurability of the components and reduces verification costs。
 
-> **Response to change over following a plan (Iterative design)**
+> **4. esponse to change over following a plan (Iterative design)**
 > The human effort is spent on conducting rapid changes instead of solving problems with rigid plans. There is no doubt that requirements would not change. Agile Hardware Development, however, sees changes as a means to enhance competitiveness.
 
-> **Predictable schedule and fixed cadence**
+> **5. Predictable schedule and fixed cadence**
 > Set a clear pace for each tapeout and fit the IP selection, development, and integration to the planned schedule. This means prioritizing schedule over features like agile software methodologies.
 
 ## Main Goals of SoC Copilot
@@ -33,34 +29,35 @@ The main focus of SoC Copilot is on large and complex SoCs in which integration 
 ## How to make a complex SoC
 
 Reuse
-• Open-source and third-party IP
-• Extensible and parameterizable designs
+
+1) Open-source and third-party IP
+2) Extensible and parameterizable designs
 
 Modularize
-• Agile design and development
-> * Hierarchical design to reduce tool time
-> • Optimize designs at the component level
-> • Black-box designs for use across teams
-> • SCRUM-like task management
-> • Sprinting to “tape-ins”
 
-• Establish design interfaces early (RoCC, Basejump)
-• Use latency-insensitive interfaces to remove crossmodule timing dependencies
-• Identify specific deliverables between different teams(esp. analog→digital)
+> Agile design and development
+> * Hierarchical design to reduce tool time
+> * Optimize designs at the component level
+> * Black-box designs for use across teams
+> * SCRUM-like task management
+> * Sprinting to “tape-ins”
+
+> Establish design interfaces early (RoCC, Basejump)
+> * Use latency-insensitive interfaces to remove crossmodule timing dependencies
+> * Identify specific deliverables between different teams(esp. analog→digital)
 
 Automate
-• Abstracted implementation and testing flows
+* Abstracted implementation and testing flows
 * Develop implementation flow adaptable to arbitrary designs
-• Use validated IP components to focus only on integration testing
-• Use high-level testing abstractions to speed up test development (PyMTL)
+* Use validated IP components to focus only on integration testing
+* Use high-level testing abstractions to speed up test development (PyMTL)
 
-• Highly automated design
 
-## Python HDL
+## So many Python HDL
   - [HWT](https://github.com/Nic30/hwt) Meta HDL, verification env. IP-core generator, analysis tools, HDL glue
   - [garnet](https://github.com/StanfordAHA/garnet) Coarse-Grained Reconfigurable Architecture generator based on magma, 2018+
-  - [magma](https://github.com/phanrahan/magma/) - Meta HDL, 2017+
-  - [migen](https://github.com/m-labs/migen) - Meta HDL, 2011+
+  - [magma](https://github.com/phanrahan/magma/) - Meta HDL, 2017+, Python based hardware design language
+  - [migen](https://github.com/m-labs/migen) - Meta HDL, 2011+, Python toolbox for building complex digital hardware
   - [Amaranth](https://github.com/amaranth-lang/amaranth) (previously nMigen) - A refreshed Python toolbox for building complex digital hardware, 2018+
   - [MyHDL](https://github.com/myhdl/myhdl) - Process based HDL, verification framework included, 2004+
   - [Pyrope](https://masc.soe.ucsc.edu/pyrope.html) - Python-like language supporting "fluid pipelines" and "live flow", 2017+
@@ -70,47 +67,127 @@ Automate
   - [Hdl21](https://github.com/dan-fritchman/Hdl21) - Analog HDL in Python
   - [PyHGL](https://github.com/PyHGL/pyhgl) - Meta HDL, three-state event-driven simulation, 2022+
   - [HDLGen](https://github.com/WilsonChen003/HDLGen) - Tool for processing of embedded Perl or Python scripts in Verilog source code，2021+
+  - [ipyxact](https://github.com/olofk/ipyxact) - Python-based IP-XACT parser
+  - [pygears](https://github.com/bogdanvuk/pygears) - Python based hardware design framework
+  - [pymtl3](https://github.com/pymtl/pymtl3) - Python hardware generation, simulation, and verification framework
+  - [pysysc](https://github.com/accellera-official/PySysC) - Python package to make SystemC usable from Python
+  - [pyverilog](https://github.com/PyHDI/Pyverilog) - Python design toolkit for Verilog HDL
+  - [veriloggen](https://github.com/PyHDI/veriloggen) - Mixed-Paradigm Hardware Construction Framework
 
+## SoC Builder
 
-
+* [bazelhdl](https://github.com/hdl/bazel_rules_hdl) - Bazel based hdl build system
+* [bender](https://github.com/pulp-platform/bender)
+  * Dependency management tool for hardware projects.
+* [chipyard](https://github.com/ucb-bar/chipyard)
+  * Agile RISC-V SoC Design Framework.
+* [cocoon](https://github.com/pku-dasys/cocoon)
+  * Infrastructure for integrated EDA
+* [edalize](https://github.com/olofk/edalize)
+  * Abstraction library for interfacing EDA tools.
+* [flgen](https://github.com/pezy-computing/flgen)
+  * Generate a filelist for EDA tools
+* [fusesoc](https://github.com/olofk/fusesoc)
+  * Package manager and build abstraction tool for FPGA/ASIC development.
+* [hammer](https://github.com/ucb-bar/hammer)
+  * Agile physical design component part of UC Berkeley Chipyard framework.
+* [hwtbuildsystem](https://github.com/Nic30/hwtBuildsystem)
+  * Library of utils for interaction with the vendor tools.
+* [mflowgen](https://github.com/mflowgen/mflowgen)
+  * Build-system generator for ASIC and FPGA design-space exploration.
+* [orbit](https://github.com/chaseruskin/orbit)
+  * Package manager and build tool for HDLs
+* [siliconcompiler](https://github.com/siliconcompiler/siliconcompiler)
+  * Python based build system and package manager for hardware.
+* [SoCMake](https://github.com/HEP-SoC/SoCMake)
+  * Hardware and software build system and package manager based on CMake
+ 
+ ## Systems
+* [caliptra](https://github.com/chipsalliance/caliptra)
+  * Caliptra Root of Trust Architecture
+* [caliptra-rtl](https://github.com/chipsalliance/caliptra-rtl)
+  * Caliptra Root of Trust (RTL)
+* [beagle_sdr_gps](https://github.com/jks-prv/Beagle_SDR_GPS)
+  * KiwiSDR: BeagleBone web-accessible GPS/SDR
+* [bsg_manycore](https://github.com/bespoke-silicon-group/bsg_manycore)
+  * Tile based architecture designed for efficiency & scalability
+* [cep](https://github.com/CommonEvaluationPlatform/CEP)
+  * RISC-V based Common Evaluation Platform (CEP)
+* [esp](https://github.com/sld-columbia/esp)
+  * Heterogeneous SoC architecture and IP design platform
+* [falcon](https://github.com/falkenber9/falcon)
+  * Fast Analysis of LTE Control channels
+* [hero](https://github.com/pulp-platform/hero)
+  * FPGA-based research platform for heterogeneous design
+* [litex](https://github.com/enjoy-digital/litex)
+  * SoC builder framework
+* [metroboy](https://github.com/aappleby/metroboy)
+  * Gate-level simulators and tools for the original Game Boy
+* [openfasoc](https://github.com/idea-fasoc/OpenFASOC)
+  * Open Source FASOC generators
+* [openpiton](https://github.com/PrincetonUniversity/openpiton)
+  * General purpose, multithreaded manycore processor
+* [opentitan](https://github.com/lowRISC/opentitan)
+  * Open source silicon root of trust
+* [openwifi-hw](https://github.com/open-sdr/openwifi-hw)
+  * IEEE 802.11 WiFi baseband FPGA (chip) design
+* [pulp](https://github.com/pulp-platform/pulp)
+  * Multicore RISC-V based SoC
+* [pulpissimo](https://github.com/pulp-platform/pulpissimo)
+  * Single core RISC-V based SoC
+* [rose](https://github.com/ucb-bar/RoSE)
+  * Unified simulation platform for robotic systems
+* [senseq](https://github.com/EMIL-YORKU/SensSeq)
+  * Mixed-signal system on chip for nanopore-based DNA sequencing
+* [verilogboy](https://github.com/zephray/VerilogBoy)
+  * Game Boy compatible machine with Verilog
+* [wulpus](https://github.com/pulp-bio/wulpus)
+  * Wearable low-power ultrasound probe
+* [x-heep](https://github.com/esl-epfl/x-heep)
+  * Extendable and configurable RISC-V SoC 
 
 ## Table of Contents
 
-- [SoC Copilot Tutorial](#SoC-Copilot-Tutorial)
-  - [Table of Contents](#table-of-contents)
-  - [What is LiteX?](#what-is-litex)
-  - [Design Flow](#design-flow)
-  - [Editors and Environments](#editors-and-environments)
-  - [Bit Ordering and Array Indices](#bit-ordering-and-array-indices)
-  - [What is Migen?](#what-is-migen)
-    - [Comb](#comb)
-    - [Sync](#sync)
-    - [Submodules](#submodules)
-    - [Specials](#specials)
-      - [Instances](#instances)
-      - [MultiReg](#multireg)
-  - [Module Attributes](#module-attributes)
-  - [FSMs](#fsms)
-  - [ClockDomains](#clockdomains)
-  - [Physical Constraints](#physical-constraints)
-    - [Pin Constraints](#pin-constraints)
-    - [Timing Constraints](#timing-constraints)
-  - [Timing Reports \& Schematics](#timing-reports--schematics)
-  - [Softcores](#softcores)
-    - [CSRs: Config and Status Registers](#csrs-config-and-status-registers)
-  - [Design Patterns](#design-patterns)
-    - [Timing Delays](#timing-delays)
-    - [Module I/O](#module-io)
-    - [Streams](#streams)
-    - [Records](#records)
-    - [Multi-Domain Clocking](#multi-domain-clocking)
-  - [Debugging](#debugging)
-    - [Litescope](#litescope)
-      - [Litescope Sampler](#litescope-sampler)
-      - [Litescope Bridge](#litescope-bridge)
-      - [Litescope Host](#litescope-host)
-      - [FSM Support](#fsm-support)
-    - [Netlist](#netlist)
+- [What is SoC Copliot?](#what-is-soc-copliot)
+- [Main Goals of SoC Copilot](#main-goals-of-soc-copilot)
+- [How to make a complex SoC](#how-to-make-a-complex-soc)
+- [Python HDL](#python-hdl)
+- [SoC Builder](#soc-builder)
+- [Systems](#systems)
+- [Table of Contents](#table-of-contents)
+- [LiteX Design Flow in a nutshell](#litex-design-flow-in-a-nutshell)
+- [Editors and Environments](#editors-and-environments)
+- [Bit Ordering and Array Indices](#bit-ordering-and-array-indices)
+- [What is Migen?](#what-is-migen)
+  - [Comb](#comb)
+  - [Sync](#sync)
+  - [Submodules](#submodules)
+  - [Specials](#specials)
+    - [Instances](#instances)
+    - [MultiReg](#multireg)
+- [Module Attributes](#module-attributes)
+- [FSMs](#fsms)
+- [ClockDomains](#clockdomains)
+- [Physical Constraints](#physical-constraints)
+  - [Pin Constraints](#pin-constraints)
+  - [Timing Constraints](#timing-constraints)
+- [Timing Reports \& Schematics](#timing-reports--schematics)
+- [Softcores](#softcores)
+  - [CSRs: Config and Status Registers](#csrs-config-and-status-registers)
+- [Design Patterns](#design-patterns)
+  - [Timing Delays](#timing-delays)
+  - [Module I/O](#module-io)
+  - [Streams](#streams)
+  - [Records](#records)
+  - [Multi-Domain Clocking](#multi-domain-clocking)
+- [Debugging](#debugging)
+  - [Litescope](#litescope)
+    - [Litescope Sampler](#litescope-sampler)
+    - [Litescope Bridge](#litescope-bridge)
+    - [Litescope Host](#litescope-host)
+    - [FSM Support](#fsm-support)
+  - [Netlist](#netlist)
+- [Reference](#reference)
 
 
 ## LiteX Design Flow in a nutshell
